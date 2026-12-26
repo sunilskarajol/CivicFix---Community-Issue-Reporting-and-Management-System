@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFix | Improve your neighbourhood</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-icon">C</span> CivicFix</a>
+  <nav><a href="#report">Report an issue</a><a href="#reports">Community reports</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">YOUR NEIGHBOURHOOD. YOUR VOICE.</p>
+      <h1>Small reports.<br><span>Better streets.</span></h1>
+      <p>Report local problems, follow their progress, and help your community focus on what needs attention.</p>
+      <a class="primary-link" href="#report">Report a problem <span>→</span></a>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-top"><span class="live-dot"></span> Community pulse <span class="today">LIVE</span></div>
+      <div class="pulse-number" id="totalCount">0</div><div class="muted">Reports submitted</div>
+      <div class="mini-stats">
+        <div><strong id="pendingCount">0</strong><span>Pending</span></div>
+        <div><strong id="progressCount">0</strong><span>In progress</span></div>
+        <div><strong id="resolvedCount">0</strong><span>Resolved</span></div>
+      </div>
+      <p class="small-note">Every report helps make local problems visible.</p>
+    </div>
+  </section>
+
+  <section class="section-grid" id="report">
+    <div class="section-heading">
+      <p class="eyebrow">TAKE ACTION</p><h2>Report a local issue</h2>
+      <p class="muted">Share a clear description so the right issue can be identified.</p>
+    </div>
+    <form id="complaintForm" class="form-card">
+      <div class="form-row">
+        <label>Issue title<input name="title" required maxlength="100" placeholder="e.g. Large pothole near bus stop"></label>
+        <label>Category<select name="category" required>
+          <option value="">Select category</option><option>Road Damage</option><option>Garbage</option>
+          <option>Streetlight</option><option>Water Leakage</option><option>Drainage</option><option>Other</option>
+        </select></label>
+      </div>
+      <label>Location<input name="location" required maxlength="180" placeholder="Street, area, or nearby landmark"></label>
+      <label>Description<textarea name="description" required maxlength="1000" rows="4" placeholder="What happened? Include useful details."></textarea></label>
+      <div class="form-row">
+        <label>Severity<select name="severity" required><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option></select></label>
+        <label>People affected<input name="affectedPeople" type="number" min="1" max="100000" value="1" required></label>
+      </div>
+      <div class="form-footer"><p class="muted small">Please do not include private or sensitive information.</p><button class="primary-button" type="submit">Submit report <span>→</span></button></div>
+      <p id="formMessage" role="status" class="message"></p>
+    </form>
+  </section>
+
+  <section class="reports-section" id="reports">
+    <div class="reports-heading"><div><p class="eyebrow">OPEN TO EVERYONE</p><h2>Community reports</h2><p class="muted">Follow local issues from submission to resolution.</p></div>
+      <select id="statusFilter" aria-label="Filter by status"><option value="ALL">All statuses</option><option value="PENDING">Pending</option><option value="IN_PROGRESS">In progress</option><option value="RESOLVED">Resolved</option></select>
+    </div>
+    <div id="reportsList" class="reports-list"><p class="muted">Loading reports…</p></div>
+  </section>
+</main>
+<footer><a class="brand" href="/"> <span class="brand-icon">C</span> CivicFix</a><p>Built for more responsive communities.</p><p class="small">Demo project — reports are stored in your local database.</p></footer>
+<script src="/app.js"></script>
+</body>
+</html>
